@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heroes Lab v3 — خطة الـ Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Figtree:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F3EC; --paper2:#EFE8DC; --card:#fff; --ink:#17151C; --ink2:#4A4553; --mute:#8A8377; --line:#E6DED0;
+  --h-an:25; --h-eq:255; --h-ok:150; --h-gold:85;
+  --an:oklch(.62 .2 var(--h-an)); --an-soft:oklch(.94 .04 var(--h-an)); --an-deep:oklch(.45 .17 var(--h-an));
+  --eq:oklch(.6 .16 var(--h-eq)); --eq-soft:oklch(.94 .035 var(--h-eq)); --eq-deep:oklch(.42 .14 var(--h-eq));
+  --ok:oklch(.68 .15 var(--h-ok)); --gold:oklch(.82 .15 var(--h-gold));
+  --navy:#101a30; --brand:#e52e30;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif; --en:'Figtree',system-ui,sans-serif;
+  --ar:'IBM Plex Sans Arabic',sans-serif; --ard:'Alexandria',sans-serif; --mono:'JetBrains Mono',monospace;
+  --spring:cubic-bezier(.34,1.56,.64,1); --soft:cubic-bezier(.2,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.75 var(--ar);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+  background-image:radial-gradient(rgba(23,21,28,.10) 1px,transparent 1px);background-size:22px 22px}
+.lt{font-family:var(--en);unicode-bidi:isolate;direction:ltr;display:inline-block}
+main{position:relative;z-index:1;width:min(1120px,calc(100% - 40px));margin:0 auto;padding:40px 0 120px}
+
+/* progress rail */
+.rail{position:fixed;top:0;inset-inline:0;height:4px;z-index:30;background:linear-gradient(90deg,var(--an),var(--gold),var(--eq));
+  transform-origin:100% 0;transform:scaleX(var(--p,0))}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+.tag{font:700 12px/1 var(--mono);letter-spacing:.18em;color:var(--mute);direction:ltr}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--ink);
+  font:700 13px/1 var(--ard);box-shadow:0 3px 0 var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px oklch(.68 .15 150 / .2)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;margin-bottom:90px}
+.hero h1{font:800 clamp(44px,6.4vw,88px)/1.02 var(--ard);margin:0 0 22px;letter-spacing:-.01em}
+.hero h1 em{font:400 italic 1.08em/1 var(--serif);color:var(--an);letter-spacing:0}
+.hero h1 .sk{display:inline-block;background:var(--ink);color:var(--paper);padding:0 .22em;border-radius:.18em;transform:rotate(-2deg)}
+.hero p{font-size:19px;color:var(--ink2);max-width:56ch;margin:0}
+.stack{position:relative;height:340px}
+.sticker{position:absolute;border-radius:22px;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;text-align:center;
+  font:800 20px/1.2 var(--ard);padding:18px;transition:transform .5s var(--spring);cursor:grab;user-select:none}
+.sticker:hover{transform:rotate(0) scale(1.05)!important}
+.s1{inset:10px 30px auto auto;width:200px;height:150px;background:var(--an);color:#fff;transform:rotate(6deg)}
+.s2{inset:120px auto auto 10px;width:210px;height:150px;background:var(--eq);color:#fff;transform:rotate(-7deg)}
+.s3{inset:auto 60px 0 auto;width:170px;height:120px;background:var(--gold);transform:rotate(3deg)}
+.sticker small{display:block;font:700 11px/1 var(--mono);letter-spacing:.14em;opacity:.8;margin-top:8px;direction:ltr}
+.logo{position:absolute;width:150px;inset:70px 120px auto auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+
+/* sections */
+section{margin-bottom:96px}
+.sh{display:flex;align-items:baseline;gap:18px;margin-bottom:28px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sh b{font:700 13px/1 var(--mono);color:var(--mute);direction:ltr}
+.sh h2{margin:0;font:800 clamp(28px,3.4vw,42px)/1.15 var(--ard)}
+.sh h2 em{font:400 italic 1.1em var(--serif);color:var(--eq)}
+.lead{font-size:18px;color:var(--ink2);max-width:70ch;margin:-8px 0 28px}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;min-width:0;
+  transition:transform .45s var(--spring),box-shadow .35s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.card h3{margin:0 0 8px;font:700 19px/1.35 var(--ard)}
+.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--mute);margin-bottom:12px;direction:ltr;text-align:end}
+
+/* findings */
+.find{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.find i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 15px var(--mono);
+  background:var(--an-soft);color:var(--an-deep)}
+.find.good i{background:oklch(.94 .05 150);color:oklch(.42 .12 150)}
+
+/* inventory */
+.inv{background:var(--card);border-radius:24px;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink);overflow:hidden}
+.inv-row{display:grid;grid-template-columns:220px 1fr;border-top:1.5px solid var(--line)}
+.inv-row:first-child{border-top:0}
+.inv-row>div:first-child{padding:20px 22px;font:800 18px/1.3 var(--ard);background:var(--paper2)}
+.inv-row>div:first-child small{display:block;font:600 12px/1.4 var(--mono);color:var(--mute);margin-top:6px;direction:ltr;text-align:right}
+.inv-row>div:last-child{padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pill{padding:5px 11px;border-radius:999px;font:600 13.5px/1.5 var(--ar);background:var(--paper);border:1px solid var(--line)}
+.pill.an{background:var(--an-soft);border-color:oklch(.85 .08 25)}.pill.eq{background:var(--eq-soft);border-color:oklch(.85 .06 255)}
+
+/* tokens */
+.sw{border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.sw div{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font:700 12px var(--mono);direction:ltr}
+.sw p{margin:0;padding:12px 14px;font-size:14px;color:var(--ink2)}
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-top:1px dashed var(--line)}
+.type-row code{font:600 12.5px var(--mono);color:var(--mute);direction:ltr;text-align:right}
+
+/* live components */
+.demo{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:26px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{--b:var(--an);--bd:var(--an-deep);border:0;cursor:pointer;font:700 16px/1 var(--ard);color:#fff;background:var(--b);padding:16px 24px;border-radius:14px;
+  box-shadow:0 5px 0 var(--bd);transition:transform .18s var(--spring),box-shadow .15s,filter .2s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 7px 0 var(--bd)}
+.btn:active{transform:translateY(5px) scale(.98);box-shadow:0 0 0 var(--bd);transition-duration:.06s}
+.btn.eq{--b:var(--eq);--bd:var(--eq-deep)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--ink);outline:2px solid var(--ink);outline-offset:-2px}
+.seg{display:inline-flex;padding:5px;border-radius:14px;background:var(--paper2);position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;font:700 14px var(--ard);padding:10px 18px;cursor:pointer;color:var(--ink2);transition:color .3s}
+.seg button.on{color:var(--ink)}
+.seg .thumb{position:absolute;top:5px;bottom:5px;border-radius:10px;background:var(--card);box-shadow:0 2px 0 var(--line),0 6px 14px -6px rgba(0,0,0,.2);
+  transition:inset .45s var(--spring),width .45s var(--spring)}
+.sl{display:grid;gap:8px;min-width:280px;flex:1}
+.sl label{display:flex;justify-content:space-between;font:700 15px var(--ard)}
+.sl output{font:700 15px var(--mono);color:var(--an-deep);direction:ltr}
+.sl input{-webkit-appearance:none;appearance:none;height:14px;border-radius:99px;direction:ltr;cursor:pointer;
+  background:linear-gradient(90deg,var(--an) var(--v,33%),var(--paper2) var(--v,33%));outline:none}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink);
+  box-shadow:0 3px 0 var(--ink);transition:transform .25s var(--spring)}
+.sl input:active::-webkit-slider-thumb{transform:scale(1.2)}
+.sl input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.ph{font:800 64px/1 var(--disp);direction:ltr;font-variant-numeric:tabular-nums;transition:color .4s}
+.toast{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:var(--ink);color:#fff;font:700 14px var(--ard);
+  transform:translateY(8px);opacity:0;transition:.45s var(--spring)}
+.toast.on{transform:none;opacity:1}
+.toast b{width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:var(--ink);font-size:12px}
+
+/* tech */
+.tech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tech .card{padding:18px}
+.tech .card h3{font:700 16px/1.3 var(--en);direction:ltr;text-align:right}
+
+/* motion principles */
+.mp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mp .card{position:relative;overflow:hidden;padding-top:120px}
+.mp .viz{position:absolute;top:18px;inset-inline:18px;height:84px;border-radius:14px;background:var(--paper);overflow:hidden}
+.mp .ball{position:absolute;top:28px;width:28px;height:28px;border-radius:50%;background:var(--an);inset-inline-start:12px}
+.mp .card:hover .ball{animation:m1 1.1s var(--spring) infinite alternate}
+.mp .card:nth-child(2) .ball{background:var(--eq)}.mp .card:nth-child(2):hover .ball{animation:m2 1s var(--soft) infinite alternate}
+.mp .card:nth-child(3) .ball{background:var(--gold)}.mp .card:nth-child(3):hover .ball{animation:m3 .9s ease-in-out infinite}
+.mp .card:nth-child(4) .ball{background:var(--ok)}.mp .card:nth-child(4):hover .ball{animation:m4 1.2s linear infinite}
+@keyframes m1{to{inset-inline-start:calc(100% - 40px)}}
+@keyframes m2{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes m3{50%{transform:scale(1.5);box-shadow:0 0 0 12px oklch(.82 .15 85 / .3)}}
+@keyframes m4{0%{transform:translate(0,0)}25%{transform:translate(60px,-14px)}50%{transform:translate(120px,0)}75%{transform:translate(60px,14px)}}
+
+/* roadmap */
+.road{position:relative;display:grid;gap:14px}
+.road::before{content:"";position:absolute;inset-inline-start:27px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--line)}
+.step{position:relative;display:grid;grid-template-columns:58px 1fr auto;gap:16px;align-items:start}
+.step .n{position:relative;z-index:1;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font:800 18px var(--mono);
+  background:var(--card);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.step.done .n{background:var(--ok)}
+.step .card{padding:18px 20px}
+.step .st{font:700 11px/1 var(--mono);letter-spacing:.12em;padding:7px 10px;border-radius:8px;background:var(--paper2);color:var(--mute);direction:ltr;margin-top:16px}
+.step.done .st{background:oklch(.94 .05 150);color:oklch(.42 .12 150)}
+.step.next .st{background:var(--an);color:#fff}
+.step ul{margin:8px 0 0;padding-inline-start:18px;color:var(--ink2);font-size:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--soft),transform .7s var(--soft)}
+.rv.in{opacity:1;transform:none}
+
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:24px;background:var(--ink);color:var(--paper)}
+.foot h3{margin:0;font:800 26px/1.3 var(--ard)}
+.foot a{color:var(--gold);font:700 14px var(--mono);direction:ltr}
+
+@media(max-width:900px){.hero,.g3,.g4,.tech,.mp{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.inv-row{grid-template-columns:1fr}}
+@media(max-width:600px){.g2,.g3,.g4,.tech,.mp{grid-template-columns:1fr}.step{grid-template-columns:48px 1fr}.step .st{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="rail" id="rail"></div>
+<main>
+  <div class="top">
+    <span class="chip"><span class="dot"></span>خطة الـ Redesign · نسخة 3</span>
+    <span class="tag">HEROES LAB · v3 PLAN · DEC 2026</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <h1>معمل البطل،<br>من <em>أول</em> و<span class="sk">جديد</span>.</h1>
+      <p>بنفس الداتا ونفس التجارب ونفس المحتوى بالحرف، بس بتجربة استخدام وشكل وحركة متصممين من الصفر. مستوحاة من <b class="lt">Stamp</b> و<b class="lt">Study Books</b>: ورق دافي، ستيكرات، زراير بتنضغط بجد، وحركة بتشرح مش بتزيّن.</p>
+    </div>
+    <div class="stack" id="stack">
+      <div class="sticker s1">التحليل الكيميائي<small>TITRATION LAB</small></div>
+      <div class="sticker s2">الاتزان الكيميائي<small>9 GAMES · REACTOR</small></div>
+      <div class="sticker s3">50 سؤال<small>EXAM CHALLENGE</small></div>
+      <img class="logo" src="../lab-logo-cutout.png" alt="">
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section class="rv">
+    <div class="sh"><b>01</b><h2>ذاكرت إيه؟</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="k">LIVE SITE</div><h3>الموقع الحالي بالكامل</h3><p>3 صفحات: صفحة الاختيار، معمل المعايرة (React، 280KB)، وألعاب الاتزان (Vanilla JS). سحبت كل النصوص والمعادلات والمنطق.</p></div>
+      <div class="card"><div class="k">STAMP</div><h3>تطبيق Stamp</h3><p>نظام الحركة: <span class="lt">spring / spring-soft / snap</span>، زراير بظل صلب <span class="lt">0 4px 0</span>، ستيكرات، haptic jolt، odometer، confetti.</p></div>
+      <div class="card"><div class="k">STUDY BOOKS</div><h3>Design System الكتب</h3><p>ألوان بتتولّد من <span class="lt">--h</span> لكل فصل بـ <span class="lt">oklch</span>، خطوط Alexandria + Bricolage + Instrument Serif، و"الحركة بتشرح مش بتزيّن".</p></div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="rv">
+    <div class="sh"><b>02</b><h2>المشاكل في النسخة الحالية</h2></div>
+    <div class="grid g2">
+      <div class="card find"><i>1</i><div><h3>3 مواقع منفصلين مش تطبيق واحد</h3><p>كل صفحة بستايل وخطوط ونظام تقدّم مختلف، والتنقّل بينهم بيعمل reload كامل.</p></div></div>
+      <div class="card find"><i>2</i><div><h3>كل حاجة على الشاشة في نفس الوقت</h3><p>معمل المعايرة فيه حوالي 40 control ظاهرين مرة واحدة، والطالب مش عارف يبدأ منين.</p></div></div>
+      <div class="card find"><i>3</i><div><h3>المشهد ثابت</h3><p>السحاحة والدورق رسومات ثابتة. النقطة مش بتنزل، اللون مش بيدوب، والرجّ مش باين.</p></div></div>
+      <div class="card find"><i>4</i><div><h3>مفيش رحلة ولا إحساس بالإنجاز</h3><p>التقدّم مخزّن بس مش متعرض، ومفيش XP أو streak أو لحظة احتفال حقيقية.</p></div></div>
+      <div class="card find"><i>5</i><div><h3>تجربة الموبايل ضعيفة</h3><p>الـ panels بتترص فوق بعض، فالطالب بيعمل scroll بين الأداة والقراءة طول الوقت.</p></div></div>
+      <div class="card find"><i>6</i><div><h3>Typography مش متسق</h3><p>Manrope وIBM Plex وTahoma وArial متلخبطين، وفيه أحجام 10px.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="rv">
+    <div class="sh"><b>03</b><h2>جرد المحتوى <em>(مش هيتغيّر)</em></h2></div>
+    <p class="lead">ده كل اللي هيتنقل زي ما هو. اللي بيتغيّر هو طريقة عرضه والتفاعل معاه بس.</p>
+    <div class="inv">
+      <div class="inv-row"><div>صفحة الاختيار<small>/</small></div><div>
+        <span class="pill an">سلايدر الحمض 22–28 mL → pH</span><span class="pill eq">المعدّل الطردي 1–9 مقابل عكسي 5</span><span class="pill">رسائل الحالة بالعربي والإنجليزي</span><span class="pill">powered by Dr Nasser Elbatal</span></div></div>
+      <div class="inv-row"><div>معمل المعايرة<small>/analysis</small></div><div>
+        <span class="pill an">وضع Learn / Challenge</span><span class="pill an">Watch a demonstration</span><span class="pill an">3 خطوات: Set up · Control the flow · Calculate</span>
+        <span class="pill">HCl 0.100 M / NaOH مجهول</span><span class="pill">Rinse &amp; fill + فقاعات الهوا</span><span class="pill">Pipette 25.00 mL</span><span class="pill">فينولفثالين / بروموثيمول أزرق</span>
+        <span class="pill">Flow rate + Stopcock + One drop 0.05 mL</span><span class="pill">Auto-swirl · Rinse walls · Particles</span><span class="pill">قراءة الـ meniscus</span><span class="pill">pH scale</span>
+        <span class="pill">Titration curve حيّ</span><span class="pill">Lab guide + Lab note</span><span class="pill">HCl + NaOH → NaCl + H₂O</span><span class="pill">Trial history + CSV</span><span class="pill">Titration guide</span><span class="pill">المراجع: OpenStax · RSC</span></div></div>
+      <div class="inv-row"><div>ألعاب الاتزان<small>/equilibrium</small></div><div>
+        <span class="pill eq">Hero: Same rate forward and backward</span><span class="pill eq">Treadmill</span><span class="pill eq">Reverse Escalator</span><span class="pill eq">Water Station</span><span class="pill eq">Assembly Line</span>
+        <span class="pill eq">City Crossing</span><span class="pill eq">Vapor Chamber</span><span class="pill eq">Molecule Exchange</span><span class="pill eq">Study Desk (تحدّيات متتابعة)</span><span class="pill eq">Energy Core</span>
+        <span class="pill">Le Chatelier Reactor: تركيز · ضغط · حرارة</span><span class="pill">تفاعلات: Haber · SO₃ · NO₂ dimer · PCl₅ · H₂ · HNO₃…</span><span class="pill">Exam Challenge · 50 سؤال · Practice/Exam</span><span class="pill">الصوت · Present mode · التقدّم محفوظ</span></div></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="rv">
+    <div class="sh"><b>04</b><h2>الاتجاه البصري: <em>Lab Notebook × Sticker</em></h2></div>
+    <p class="lead">وضع نهاري على ورق دافي زي Stamp والكتب، ووضع "Night Lab" كحلي للعرض في الفصل. كل تجربة ليها hue خاص بيها، وكل الألوان التانية بتتولّد منه.</p>
+    <div class="grid g4">
+      <div class="sw"><div style="background:var(--paper);color:var(--ink)">#F7F3EC</div><p>Paper · الخلفية</p></div>
+      <div class="sw"><div style="background:var(--ink);color:var(--paper)">#17151C</div><p>Ink · النص والحدود</p></div>
+      <div class="sw"><div style="background:var(--an);color:#fff">oklch .62 .2 25</div><p>التحليل · Hue 25</p></div>
+      <div class="sw"><div style="background:var(--eq);color:#fff">oklch .6 .16 255</div><p>الاتزان · Hue 255</p></div>
+      <div class="sw"><div style="background:var(--ok)">h 150</div><p>صح / اتزان / تعادل</p></div>
+      <div class="sw"><div style="background:var(--gold)">h 85</div><p>XP · مكافأة</p></div>
+      <div class="sw"><div style="background:var(--navy);color:#fff">#101a30</div><p>Night Lab · وضع العرض</p></div>
+      <div class="sw"><div style="background:var(--brand);color:#fff">#e52e30</div><p>أحمر البراند · اللوجو</p></div>
+    </div>
+    <div style="margin-top:28px">
+      <div class="type-row"><code>Alexandria 800</code><span style="font:800 40px/1.2 var(--ard)">اختار تجربتك</span></div>
+      <div class="type-row"><code>Bricolage 800 · numbers</code><span class="lt" style="font:800 48px/1 var(--disp)">pH 7.00 · 24.35 mL</span></div>
+      <div class="type-row"><code>Instrument Serif italic</code><span class="lt" style="font:400 italic 40px/1 var(--serif)">Every drop counts.</span></div>
+      <div class="type-row"><code>IBM Plex Sans Arabic</code><span>ظبّط كمية الحمض لحد ما المحلول يوصل لـ <span class="lt">pH 7</span>.</span></div>
+      <div class="type-row"><code>JetBrains Mono · meta</code><span class="lt" style="font:700 14px var(--mono);letter-spacing:.14em">EXPERIMENT 01 · 0.05 mL / DROP</span></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="rv">
+    <div class="sh"><b>05</b><h2>عيّنة حيّة من الـ components</h2></div>
+    <div class="demo">
+      <div class="row">
+        <button class="btn" id="b1">ادخل تجربة المعايرة</button>
+        <button class="btn eq">ادخل ألعاب الاتزان</button>
+        <button class="btn ghost">نقطة واحدة</button>
+        <div class="seg" id="seg"><span class="thumb"></span><button class="on">Learn</button><button>Challenge</button><button>Demo</button></div>
+      </div>
+      <div class="row" style="align-items:flex-end">
+        <div class="sl"><label>كمية الحمض <output id="o">24 mL</output></label><input id="r" type="range" min="22" max="28" step=".5" value="24"></div>
+        <div class="ph" id="ph">11.41</div>
+        <div class="toast" id="t"><b>✓</b>تعادل تام · pH 7.00</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="rv">
+    <div class="sh"><b>06</b><h2>أفكار الـ UX الكبيرة</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="k">ONE APP</div><h3>تطبيق واحد متصل</h3><p>Shell واحد، والتنقّل بين التجارب بـ <span class="lt">View Transitions</span>: اللوجو والكارت بيطيروا لمكانهم من غير reload.</p></div>
+      <div class="card"><div class="k">FOCUS</div><h3>خطوة واحدة في المرة</h3><p>المعمل بيظهر بس الـ controls بتاعة الخطوة الحالية، والباقي بيتقفل بشكل لطيف. Stepper فوق بيوري الرحلة.</p></div>
+      <div class="card"><div class="k">DIRECT</div><h3>إيدك على الأداة</h3><p>اسحب الـ stopcock بإيدك، اضغط مطوّل للتنقيط، ارجّ الدورق بالسحب. والـ controls القديمة لسه موجودة للـ keyboard.</p></div>
+      <div class="card"><div class="k">BOTTOM SHEET</div><h3>موبايل الأول</h3><p>المشهد ثابت فوق والـ controls في bottom sheet بتتسحب، فمش هتحتاج scroll وانت بتعاير.</p></div>
+      <div class="card"><div class="k">PROGRESS</div><h3>رحلة البطل</h3><p>XP مشترك بين التجربتين، وستيكرات بتتكسب عن كل لعبة، وشاشة "ملفي" بتلخّص كل محاولاتك.</p></div>
+      <div class="card"><div class="k">COACH</div><h3>المدرّب جنبك</h3><p>"Lab guide" بيتحول لمساعد بيتكلم في اللحظة المناسبة، ومعاه تلميح لو اتأخرت وتحذير قبل ما تعدّي نقطة النهاية.</p></div>
+      <div class="card"><div class="k">KEYS</div><h3>Shortcuts</h3><p><span class="lt">Space</span> نقطة، <span class="lt">Hold</span> تدفّق، <span class="lt">S</span> رجّ، <span class="lt">R</span> سجّل القراءة، <span class="lt">←/→</span> المعدّل.</p></div>
+      <div class="card"><div class="k">PRESENT</div><h3>وضع الفصل</h3><p>Night Lab وخط أكبر ومشهد full-screen للأستاذ وهو بيشرح على البروجيكتور.</p></div>
+      <div class="card"><div class="k">A11Y</div><h3>للجميع</h3><p>RTL/LTR كامل، و<span class="lt">reduced-motion</span>، وتباين AA، وكل حاجة شغّالة بالـ keyboard وscreen reader.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="rv">
+    <div class="sh"><b>07</b><h2>مبادئ الحركة <em>(hover)</em></h2></div>
+    <div class="mp">
+      <div class="card"><div class="viz"><span class="ball"></span></div><h3>Spring</h3><p>أي حاجة إيدك بتلمسها بترد في أقل من 100ms، وفيها overshoot بسيط.</p></div>
+      <div class="card"><div class="viz"><span class="ball"></span></div><h3>Soft reveal</h3><p>الشاشات والمحتوى بيدخلوا بنعومة، بـ stagger من 50 لـ 90ms.</p></div>
+      <div class="card"><div class="viz"><span class="ball"></span></div><h3>Celebrate</h3><p>التعادل والاتزان والإجابة الصح ليهم لحظة: confetti وhaptic وصوت.</p></div>
+      <div class="card"><div class="viz"><span class="ball"></span></div><h3>Explain</h3><p>الجزيئات والنقط والسوائل بتتحرك بالأرقام الحقيقية، ومش ديكور.</p></div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="rv">
+    <div class="sh"><b>08</b><h2>التكنولوجيا</h2></div>
+    <div class="tech">
+      <div class="card"><h3>Vite + React 19 + TS</h3><p>Build سريع وكود منظّم بـ types.</p></div>
+      <div class="card"><h3>Motion (Framer)</h3><p>Springs وlayout animations وgestures.</p></div>
+      <div class="card"><h3>View Transitions API</h3><p>انتقالات بين الصفحات بعناصر مشتركة.</p></div>
+      <div class="card"><h3>CSS scroll-driven</h3><p>Reveal وparallax من غير JS.</p></div>
+      <div class="card"><h3>oklch + container queries</h3><p>ألوان بتتولّد من hue، وcomponents responsive.</p></div>
+      <div class="card"><h3>Canvas 2D / SVG</h3><p>محاكاة السوائل والجزيئات بـ 60fps.</p></div>
+      <div class="card"><h3>Zustand + persist</h3><p>التقدّم والإعدادات محفوظين محليًا.</p></div>
+      <div class="card"><h3>Web Audio + Vibration</h3><p>صوت صغير وhaptic حقيقي على الموبايل.</p></div>
+      <div class="card"><h3>i18n + logical CSS</h3><p>عربي وإنجليزي بنفس الملفات الأصلية.</p></div>
+      <div class="card"><h3>PWA</h3><p>يتثبت ويشتغل offline في الفصل.</p></div>
+      <div class="card"><h3>Vitest</h3><p>اختبارات لمعادلات الـ pH والاتزان، عشان الكيميا تفضل مضبوطة.</p></div>
+      <div class="card"><h3>GitHub Actions → Pages</h3><p>كل push بيتنشر أوتوماتيك على لينك حي.</p></div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="rv">
+    <div class="sh"><b>09</b><h2>الخطة على أجزاء <em>(كل جزء = push)</em></h2></div>
+    <div class="road">
+      <div class="step done"><div class="n">0</div><div class="card"><h3>استخراج الموقع الأصلي</h3><p>كل الملفات والداتا في <span class="lt">original/</span>، ونسخة v2 بطبقة حركة.</p></div><span class="st">DONE</span></div>
+      <div class="step next"><div class="n">1</div><div class="card"><h3>Foundation + Design System</h3><ul><li>مشروع Vite وTS وCI وPages</li><li>Tokens: ألوان وخطوط ومسافات وحركة</li><li>Components: Button · Slider · Segmented · Sheet · Modal · Toast · Sticker · Odometer · Confetti</li><li>صفحة Storybook-style للمراجعة</li></ul></div><span class="st">NEXT</span></div>
+      <div class="step"><div class="n">2</div><div class="card"><h3>App Shell</h3><ul><li>Routing بـ View Transitions، وتبديل اللغة RTL/LTR، والصوت، وNight Lab</li><li>Store التقدّم (XP، الستيكرات، المحاولات)</li></ul></div><span class="st">PART 2</span></div>
+      <div class="step"><div class="n">3</div><div class="card"><h3>الصفحة الرئيسية</h3><ul><li>نفس الـ missions الاتنين بسيمولشن حيّة</li><li>Hero بالستيكرات واللوجو، وملخّص التقدّم</li></ul></div><span class="st">PART 3</span></div>
+      <div class="step"><div class="n">4</div><div class="card"><h3>معمل المعايرة: المشهد</h3><ul><li>سحاحة ودورق بـ SVG + Canvas: نقط، meniscus، رجّ، لون بيدوب، فقاعات</li><li>تحكّم مباشر بالـ stopcock والتنقيط</li></ul></div><span class="st">PART 4</span></div>
+      <div class="step"><div class="n">5</div><div class="card"><h3>معمل المعايرة: الرحلة</h3><ul><li>Stepper للخطوات الـ 3، والقراءات الحيّة، والمنحنى المتحرّك</li><li>الحساب خطوة بخطوة، والسجل وCSV، والدليل، والـ Demo</li></ul></div><span class="st">PART 5</span></div>
+      <div class="step"><div class="n">6</div><div class="card"><h3>ألعاب الاتزان: الهاب + 9 عوالم</h3><ul><li>Hub بكروت حيّة ومسار تقدّم</li><li>كل عالم مشهد Canvas جديد، بنفس الأرقام والأهداف</li></ul></div><span class="st">PART 6</span></div>
+      <div class="step"><div class="n">7</div><div class="card"><h3>Le Chatelier Reactor</h3><ul><li>مفاعل بجزيئات حيّة، وتوقّع الاتجاه، وفيدباك فوري</li></ul></div><span class="st">PART 7</span></div>
+      <div class="step"><div class="n">8</div><div class="card"><h3>Exam Challenge</h3><ul><li>نفس الـ 50 سؤال: Practice/Exam، فلاتر، وتايمر</li><li>شاشة نتيجة بالستيكرات ومراجعة الأخطاء</li></ul></div><span class="st">PART 8</span></div>
+      <div class="step"><div class="n">9</div><div class="card"><h3>Polish + QA + Launch</h3><ul><li>A11y والموبايل والأداء والـ PWA</li><li>Vitest للكيميا، ولينك نهائي على GitHub Pages</li></ul></div><span class="st">PART 9</span></div>
+    </div>
+  </section>
+
+  <div class="foot rv">
+    <h3>جاهز نبدأ Part 1؟</h3>
+    <a href="https://github.com/abdullah-darahem/heroes-lab-redesign" target="_blank" rel="noopener">github.com/abdullah-darahem/heroes-lab-redesign</a>
+  </div>
+</main>
+<script>
+// progress rail
+const rail=document.getElementById('rail');
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;rail.style.setProperty('--p',h>0?scrollY/h:0)},{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// segmented
+const seg=document.getElementById('seg'),th=seg.querySelector('.thumb');
+function place(b){th.style.width=b.offsetWidth+'px';th.style.insetInlineStart=(document.dir==='rtl'?seg.offsetWidth-b.offsetLeft-b.offsetWidth:b.offsetLeft)+'px'}
+seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelector('.on').classList.remove('on');b.classList.add('on');place(b)});
+requestAnimationFrame(()=>place(seg.querySelector('.on')));
+// slider — same chemistry as the live site
+const r=document.getElementById('r'),o=document.getElementById('o'),ph=document.getElementById('ph'),t=document.getElementById('t');
+function pH(v){const i=(.1*v-.1*25)/(25+v),a=Math.sqrt(i*i+4e-14),h=i>=0?(i+a)/2:2e-14/(a-i);return -Math.log10(h)}
+let tt;function up(){const v=r.valueAsNumber,p=pH(v);o.textContent=v+' mL';ph.textContent=p.toFixed(2);
+  r.style.setProperty('--v',((v-22)/6*100)+'%');
+  ph.style.color=Math.abs(p-7)<.01?'oklch(.55 .15 150)':p>7?'var(--eq)':'var(--an)';
+  if(Math.abs(p-7)<.01){t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}}
+r.oninput=up;up();
+// draggable stickers
+document.querySelectorAll('.sticker').forEach(s=>{let sx,sy,ox=0,oy=0,base=getComputedStyle(s).transform;
+  s.onpointerdown=e=>{sx=e.clientX-ox;sy=e.clientY-oy;s.setPointerCapture(e.pointerId);s.style.transition='none';s.style.zIndex=5};
+  s.onpointermove=e=>{if(!s.hasPointerCapture(e.pointerId))return;ox=e.clientX-sx;oy=e.clientY-sy;s.style.translate=ox+'px '+oy+'px'};
+  s.onpointerup=()=>{s.style.transition='translate .7s cubic-bezier(.34,1.56,.64,1)';s.style.translate='0 0';ox=oy=0};
+});
+</script>
+</body>
+</html>
