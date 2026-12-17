@@ -1,0 +1,142 @@
+/* Heroes Lab — chapter v2 skin (loads AFTER original CSS; visual-only overrides) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+body.chapter-theme{
+  background:radial-gradient(1100px 620px at 85% -10%,#1a2d55,transparent 65%),
+             radial-gradient(800px 600px at -10% 110%,rgba(194,39,61,.14),transparent 70%),#070b16!important;
+  overflow-x:hidden;
+}
+body.chapter-theme::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.chapter-theme > *:not(#bg-field):not(.cursor-glow):not(#burst):not(.hx-curtain):not(.hx-enter):not(.hx-toast):not(.hx-progress){position:relative;z-index:2}
+.chapter-theme ::selection{background:#ff4d63;color:#fff}
+
+/* scroll progress */
+.hx-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;transform-origin:0 50%;transform:scaleX(var(--p,0));
+  background:linear-gradient(90deg,#ff4d63,#ffd36e,#86bcff);box-shadow:0 0 12px rgba(255,77,99,.6)}
+html[dir=rtl] .hx-progress{transform-origin:100% 50%}
+
+/* ---------- top bar: glass, sticky ---------- */
+.chapter-theme .topbar{position:sticky!important;top:0;z-index:50!important;
+  background:rgba(9,14,28,.72)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(255,77,99,.35)!important;box-shadow:0 1px 0 rgba(255,77,99,.15),0 20px 40px -30px #000!important;
+  transition:min-height .35s,padding .35s}
+.chapter-theme .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,#ff4d63 30%,#86bcff 70%,transparent);opacity:.8;animation:hx-sweep 6s linear infinite;background-size:200% 100%}
+@keyframes hx-sweep{to{background-position:-200% 0}}
+.chapter-theme .lab-logo,.chapter-theme .arena-logo{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.chapter-theme .brand:hover .lab-logo,.chapter-theme .brand:hover .arena-logo{transform:rotate(-8deg) scale(1.08)}
+.chapter-theme .main-nav,.chapter-theme .nav{border-radius:999px!important;background:rgba(16,25,42,.7)!important;border:1px solid rgba(134,188,255,.16)!important}
+.chapter-theme .main-nav button,.chapter-theme .nav button{border-radius:999px!important;transition:background .3s,color .3s,transform .25s!important}
+.chapter-theme .main-nav button:hover,.chapter-theme .nav button:hover{transform:translateY(-1px)}
+.chapter-theme .main-nav button.nav-active,.chapter-theme .nav button[aria-current]{
+  background:linear-gradient(135deg,#2b4a78,#1e3558)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px -8px #86bcff!important}
+
+/* ---------- experiment switcher ---------- */
+.chapter-theme .experiment-link{position:relative;overflow:hidden;border-radius:18px!important;isolation:isolate;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,border-color .3s!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--tint) 80%,transparent),rgba(12,20,37,.8))!important;backdrop-filter:blur(10px)}
+.chapter-theme .experiment-link::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(300px circle at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%)}
+.chapter-theme .experiment-link:hover::before{opacity:1}
+.chapter-theme .experiment-link:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px var(--accent)}
+.chapter-theme .experiment-link[aria-current],.chapter-theme .experiment-link.active{box-shadow:inset 0 0 0 1px var(--accent),0 0 30px -10px var(--accent)}
+
+/* ---------- surfaces ---------- */
+.chapter-theme .panel,.chapter-theme .chapter-surface{
+  border-radius:20px!important;border:1px solid rgba(134,188,255,.14)!important;
+  background:linear-gradient(160deg,rgba(28,44,74,.72),rgba(12,20,37,.86))!important;backdrop-filter:blur(14px);
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  animation:hx-rise .8s cubic-bezier(.2,.9,.2,1) both;transition:border-color .35s,box-shadow .35s,transform .45s cubic-bezier(.2,.9,.2,1)}
+.chapter-theme .panel:hover{border-color:rgba(134,188,255,.28)!important}
+@keyframes hx-rise{from{opacity:0;transform:translateY(22px);filter:blur(4px)}}
+.chapter-theme .panel:nth-of-type(2){animation-delay:.08s}.chapter-theme .panel:nth-of-type(3){animation-delay:.16s}
+.chapter-theme .panel:nth-of-type(4){animation-delay:.24s}
+
+/* ---------- buttons ---------- */
+.chapter-theme .button{position:relative;overflow:hidden;isolation:isolate;border-radius:12px!important;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s,filter .3s!important}
+.chapter-theme .button:not(:disabled):hover{transform:translateY(-2px)}
+.chapter-theme .button:not(:disabled):active{transform:translateY(1px) scale(.97)}
+.chapter-theme .button::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s}
+.chapter-theme .button:not(:disabled):hover::after{transform:translateX(130%)}
+.chapter-theme .button.primary{background:linear-gradient(135deg,#e0334b,#a51c30)!important;border-color:#ff6b7d!important;
+  box-shadow:0 10px 26px -12px rgba(255,77,99,.85),inset 0 1px 0 rgba(255,255,255,.2)!important}
+.chapter-theme .button.primary:not(:disabled):hover{box-shadow:0 16px 34px -12px rgba(255,77,99,.95),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.chapter-theme .button:disabled{filter:saturate(.4);opacity:.6}
+.hx-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:rgba(255,255,255,.35);animation:hx-ripple .6s ease-out forwards}
+@keyframes hx-ripple{to{transform:scale(4);opacity:0}}
+
+/* ---------- inputs ---------- */
+.chapter-theme select,.chapter-theme input[type=number],.chapter-theme input[type=text],.chapter-theme .form-control{
+  border-radius:12px!important;transition:border-color .25s,box-shadow .25s!important}
+.chapter-theme select:focus,.chapter-theme input:focus,.chapter-theme .form-control:focus{
+  border-color:#86bcff!important;box-shadow:0 0 0 4px rgba(134,188,255,.18)!important;outline:none}
+.chapter-theme input[type=range]{accent-color:#ff4d63;cursor:pointer}
+
+/* ---------- analysis specific ---------- */
+.chapter-analysis #titration,.chapter-analysis .intro{border-radius:26px!important;overflow:hidden;
+  box-shadow:6px 6px 0 #e52e30,0 40px 80px -40px rgba(229,46,48,.6)!important;animation:hx-rise .9s cubic-bezier(.2,.9,.2,1) both}
+.chapter-analysis .intro h1,.chapter-analysis .intro h2{letter-spacing:-.025em}
+.chapter-analysis .logo-sticker,.chapter-analysis .intro-logo{animation:hx-float 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.chapter-analysis .logo-sticker:hover,.chapter-analysis .intro-logo:hover{transform:rotate(-6deg) scale(1.06)}
+@keyframes hx-float{50%{translate:0 -8px;rotate:2deg}}
+.chapter-analysis .mission-strip{border-radius:18px!important;backdrop-filter:blur(10px)}
+.chapter-analysis .mission-num{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s}
+.chapter-analysis .mission-strip .active .mission-num,.chapter-analysis .mission-num.active{animation:hx-beat 1.8s ease-in-out infinite}
+@keyframes hx-beat{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,77,99,.18)}}
+.chapter-analysis .lab-svg{filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.chapter-analysis .ph-reading,.chapter-analysis .primary-reading{font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(134,188,255,.35)}
+.chapter-analysis .mentor{border-radius:18px!important;animation:hx-rise .8s .2s both}
+.chapter-analysis .mentor-avatar{animation:hx-wiggle 4s ease-in-out infinite}
+@keyframes hx-wiggle{0%,90%,100%{rotate:0}93%{rotate:-8deg}96%{rotate:8deg}}
+.chapter-analysis .live-label::before{animation:hx-pulse 1.4s infinite}
+@keyframes hx-pulse{50%{opacity:.3}}
+.chapter-analysis .modal{border-radius:24px!important;animation:hx-pop .45s cubic-bezier(.34,1.56,.64,1) both}
+.chapter-analysis .modal-backdrop{backdrop-filter:blur(8px);animation:hx-fade .3s both}
+@keyframes hx-pop{from{opacity:0;transform:translateY(20px) scale(.94)}}
+@keyframes hx-fade{from{opacity:0}}
+.chapter-analysis .reagent,.chapter-analysis .choice-check{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.chapter-analysis .reagent:hover{transform:translateY(-3px)}
+.chapter-analysis .reagent.selected,.chapter-analysis .selected{box-shadow:0 0 0 1px #ff6b7d,0 14px 30px -16px #ff4d63!important}
+
+/* ---------- equilibrium specific ---------- */
+.chapter-equilibrium .hero{border-radius:28px!important;overflow:hidden;isolation:isolate;
+  box-shadow:6px 6px 0 #e52e30,0 50px 90px -40px rgba(44,95,174,.6)!important;animation:hx-rise .9s cubic-bezier(.2,.9,.2,1) both}
+.chapter-equilibrium .hero-art{transform:scale(1.06) translate3d(var(--px,0),var(--py,0),0);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.chapter-equilibrium .hero h1{letter-spacing:-.035em}
+.chapter-equilibrium .hero h1 span,.chapter-equilibrium .hero h1 em{background:linear-gradient(90deg,#ff6b7d,#ffb36e,#ff6b7d);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:hx-shine 5s linear infinite}
+@keyframes hx-shine{to{background-position:-200% 0}}
+.chapter-equilibrium .card-grid>*{border-radius:20px!important;overflow:hidden;
+  transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .35s!important;
+  animation:hx-rise .8s cubic-bezier(.2,.9,.2,1) both;transform-style:preserve-3d}
+.chapter-equilibrium .card-grid>*:nth-child(1){animation-delay:.05s}.chapter-equilibrium .card-grid>*:nth-child(2){animation-delay:.1s}
+.chapter-equilibrium .card-grid>*:nth-child(3){animation-delay:.15s}.chapter-equilibrium .card-grid>*:nth-child(4){animation-delay:.2s}
+.chapter-equilibrium .card-grid>*:nth-child(5){animation-delay:.25s}.chapter-equilibrium .card-grid>*:nth-child(6){animation-delay:.3s}
+.chapter-equilibrium .card-grid>*:nth-child(7){animation-delay:.35s}.chapter-equilibrium .card-grid>*:nth-child(8){animation-delay:.4s}
+.chapter-equilibrium .card-grid>*:nth-child(9){animation-delay:.45s}
+.chapter-equilibrium .card-grid>*:hover{box-shadow:0 30px 50px -24px color-mix(in srgb,var(--world,#86bcff) 70%,transparent)!important;
+  border-color:color-mix(in srgb,var(--world,#86bcff) 55%,transparent)!important}
+.chapter-equilibrium .card-visual{transition:transform .7s cubic-bezier(.2,.9,.2,1),filter .5s}
+.chapter-equilibrium .card-grid>*:hover .card-visual{transform:scale(1.07);filter:saturate(1.25) brightness(1.08)}
+.chapter-equilibrium .card-icon{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+.chapter-equilibrium .card-grid>*:hover .card-icon{transform:rotate(-10deg) scale(1.15);background:color-mix(in srgb,var(--world,#86bcff) 18%,transparent)}
+.chapter-equilibrium .hx-spot{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.12),transparent 60%)}
+.chapter-equilibrium .card-grid>*:hover .hx-spot{opacity:1}
+.chapter-equilibrium .status.balanced{animation:hx-glow 1.6s ease-in-out infinite}
+@keyframes hx-glow{50%{box-shadow:0 0 0 6px rgba(110,240,176,.15),0 0 24px rgba(110,240,176,.5)}}
+.chapter-equilibrium .canvas-frame,.chapter-equilibrium .stage{border-radius:20px!important;overflow:hidden}
+.chapter-equilibrium .feedback{border-radius:14px!important;animation:hx-pop .45s cubic-bezier(.34,1.56,.64,1) both}
+.chapter-equilibrium .quiz-card{animation:hx-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.chapter-equilibrium .pick,.chapter-equilibrium .segmented button{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s!important}
+.chapter-equilibrium .pick:not(:disabled):hover{transform:translateY(-2px)}
+.chapter-equilibrium .bar-track>*{transition:width .6s cubic-bezier(.2,.9,.2,1)!important}
+
+.chapter-theme .site-footer,.chapter-theme footer{opacity:.85}
+
+@media(prefers-reduced-motion:reduce){
+  .chapter-theme *,.chapter-theme *::before,.chapter-theme *::after{animation:none!important;transition:none!important}
+}
