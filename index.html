@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" type="image/png" href="lab-logo-cutout.png">
+<title>Heroes Lab | معمل البطل</title>
+<link rel="stylesheet" href="launch.css">
+<script src="language.js"></script>
+  <script type="module" crossorigin src="assets/index-CjKjc-J8.js"></script>
+  <link rel="modulepreload" crossorigin href="assets/chemistry-BQCg9kyc.js">
+</head>
+<body>
+<header class="language-bar"><button class="language-toggle" type="button" id="language">العربية</button></header>
+<main class="launch">
+  <header class="launch-brand">
+    <img class="launch-logo" src="lab-logo-cutout.png" alt="معمل البطل" width="625" height="691">
+    <p class="launch-credit" dir="ltr" lang="en">powered by <strong>Dr Nasser Elbatal</strong></p>
+    <h1 data-ar="اختار تجربتك" data-en="Choose your experiment">Choose your experiment</h1>
+  </header>
+  <div class="missions">
+    <section class="mission analysis-mission" aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading" data-ar="التحليل الكيميائي" data-en="Chemical Analysis">Chemical Analysis</h2>
+      <p data-ar="ظبّط كمية الحمض لحد ما المحلول يوصل لـ pH 7." data-en="Adjust the acid volume until the solution reaches pH 7.">Adjust the acid volume until the solution reaches pH 7.</p>
+      <div class="preview">
+        <div class="flask-visual" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
+        <div class="readout"><span>pH</span> <output id="ph-number" for="acid" dir="ltr">11.41</output></div>
+      </div>
+      <div class="control">
+        <label for="acid" data-ar="كمية الحمض" data-en="Acid volume">Acid volume</label>
+        <output id="acid-amount" for="acid" dir="ltr">24 mL</output>
+        <input id="acid" type="range" min="22" max="28" step=".5" value="24" dir="ltr">
+      </div>
+      <p id="analysis-status" class="mission-status" role="status"></p>
+      <a class="launch-link" href="analysis/index.html" data-ar="ادخل تجربة المعايرة" data-en="Open Titration Lab">Open Titration Lab</a>
+    </section>
+    <section class="mission equilibrium-mission" aria-labelledby="equilibrium-heading">
+      <h2 id="equilibrium-heading" data-ar="الاتزان الكيميائي" data-en="Chemical Equilibrium">Chemical Equilibrium</h2>
+      <p data-ar="ظبّط المعدّل الطردي لحد ما يساوي العكسي." data-en="Adjust the forward rate until it equals the reverse rate.">Adjust the forward rate until it equals the reverse rate.</p>
+      <div class="preview">
+        <div class="flow-visual" aria-hidden="true"><span>→</span><span>←</span></div>
+        <div class="readout"><span data-ar="العكسي" data-en="Reverse">Reverse</span> <strong>5</strong></div>
+      </div>
+      <div class="control">
+        <label for="forward" data-ar="المعدّل الطردي" data-en="Forward rate">Forward rate</label>
+        <output id="forward-rate" for="forward" dir="ltr">2</output>
+        <input id="forward" type="range" min="1" max="9" step="1" value="2" dir="ltr">
+      </div>
+      <p id="equilibrium-status" class="mission-status" role="status"></p>
+      <a class="launch-link" href="equilibrium/index.html" data-ar="ادخل ألعاب الاتزان" data-en="Open Equilibrium Games">Open Equilibrium Games</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
