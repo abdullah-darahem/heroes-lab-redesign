@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root { color-scheme: dark; color: #f0f5ff; font-family: Manrope,'IBM Plex Sans Arabic',sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 50% 0%,#1b315a,transparent 68%),#0b1120; }
+.language-bar { width: min(1050px,calc(100% - 34px)); margin: 0 auto; display: flex; justify-content: end; padding-top: 18px; }
+.language-toggle { min-height: 42px; padding: 6px 13px; border: 1px solid #425b86; border-radius: 9px; background: #1b2a43; font: inherit; color: inherit; cursor: pointer; }
+.launch { width: min(1050px,calc(100% - 34px)); margin: 0 auto; padding-bottom: 44px; }
+.launch-brand { display: grid; justify-items: center; text-align: center; }
+.launch-logo { width: clamp(86px,10vw,130px); height: auto; }
+.launch-credit { margin: 7px 0 9px; color: #c6d7ee; font-size: .85rem; }
+.launch-credit strong { color: #f5f8ff; }
+h1 { margin: 4px 0 19px; font-size: clamp(1.9rem,4vw,3rem); }
+.missions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.mission {
+  min-width: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: clamp(14px,2.7vw,23px); border: 1px solid #3b557d; border-top: 3px solid var(--accent);
+  border-radius: 14px; background: linear-gradient(145deg,#192944,#101c31);
+}
+.analysis-mission { --accent:#ff8493; --fill:54%; --fluid:#69aaf6; }
+.equilibrium-mission { --accent:#86bcff; --forward-duration:2s; }
+.analysis-mission[data-state=acidic] { --fluid:#f4c575; }
+.analysis-mission[data-state=complete] { --fluid:#7ee4af; }
+.mission h2 { margin: 0; color: var(--accent); font-size: clamp(1.18rem,2.3vw,1.55rem); }
+.mission p { margin: 0; font-size: .95rem; line-height: 1.55; color: #d0dcef; }
+.preview {
+  display: flex; justify-content: space-between; align-items: center; min-height: 91px;
+  border: 1px solid #3b557d; border-radius: 10px; padding: 11px 16px; background: #0b1628;
+}
+.readout { display: flex; align-items: baseline; gap: 8px; color: #bdcde5; }
+.readout output,.readout strong { font: 800 clamp(1.45rem,4vw,2.1rem)/1 Manrope,sans-serif; color: #f0f5ff; }
+.flask-visual { width: 44px; height: 62px; border: 1px solid #a0baea; border-top: 3px solid #a0baea; border-radius: 3px 3px 13px 13px; position: relative; overflow: hidden; }
+.flask-visual span { position: absolute; inset: auto 0 0; height: var(--fill); background: linear-gradient(var(--fluid),#245273); transition: height .23s, background .23s; }
+.flask-visual i { position: absolute; bottom: 6px; left: 12%; width: 5px; height: 5px; border: 1px solid #fff; border-radius: 50%; animation: bubble 1.35s infinite; }
+.flask-visual i:nth-of-type(2) { left: 44%; animation-delay: -.4s; }
+.flask-visual i:nth-of-type(3) { left: 75%; animation-delay: -.7s; }
+@keyframes bubble { to { transform: translateY(-28px); opacity: 0; } }
+.flow-visual { direction:ltr; display:grid; width: min(54%,180px); overflow: hidden; font: 800 1.6rem/1.25 Manrope,sans-serif; }
+.flow-visual span:first-child { color: #ff8493; animation: flow-right var(--forward-duration) linear infinite alternate; }
+.flow-visual span:last-child { color: #86bcff; animation: flow-right .8s linear infinite alternate-reverse; }
+@keyframes flow-right { to { transform: translateX(calc(100% - 25px)); } }
+.control { display:grid; grid-template-columns: 1fr auto; gap: 3px 10px; color: #ecf3ff; }
+.control output { color: var(--accent); font-weight: 800; }
+.control input { grid-column: 1/-1; accent-color: var(--accent); width:100%; min-height: 36px; margin:0; cursor:pointer; }
+.mission-status { min-height: 2.5em; }
+.mission[data-state=complete] .mission-status { color: #93edbb; }
+.launch-link {
+  min-height: 45px; margin-top: auto; display: grid; place-items: center; text-align:center;
+  border: 1px solid var(--accent); border-radius: 8px; background: #203657;
+  color: #fff; text-decoration: none; font-weight:800; padding: 8px 11px;
+}
+.launch-link:hover { background: #31517c; }
+.analysis-mission .launch-link { background: #a62236; }
+.analysis-mission .launch-link:hover { background: #ba2b42; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media(max-width:590px) { .missions { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation: none!important; transition:none!important; } }
