@@ -1,0 +1,48 @@
+/* Heroes Lab v3 — design tokens
+   Lab Notebook × Sticker. Paper by day, Night Lab for the classroom projector.
+   Every accent derives from one chapter hue (--h) via oklch. */
+:root{
+  /* surfaces */
+  --paper:#F7F3EC; --paper2:#EFE8DC; --paper3:#E7DECF; --card:#FFFFFF;
+  --ink:#17151C; --ink2:#4A4553; --mute:#8A8377; --line:#E6DED0;
+  --edge:#17151C;            /* sticker border + hard shadow */
+  --dots:rgba(23,21,28,.09);
+  /* chapter hue */
+  --h:25;
+  --c:oklch(.63 .2 var(--h)); --c-soft:oklch(.95 .035 var(--h)); --c-mid:oklch(.85 .09 var(--h)); --c-deep:oklch(.46 .17 var(--h));
+  --an:oklch(.63 .2 25); --an-soft:oklch(.95 .035 25); --an-deep:oklch(.46 .17 25);
+  --eq:oklch(.6 .16 255); --eq-soft:oklch(.95 .03 255); --eq-deep:oklch(.43 .14 255);
+  --ok:oklch(.7 .15 150); --ok-soft:oklch(.95 .045 150); --ok-deep:oklch(.45 .12 150);
+  --bad:oklch(.62 .2 25); --bad-soft:oklch(.95 .04 25);
+  --gold:oklch(.83 .15 85); --gold-soft:oklch(.96 .05 85); --gold-deep:oklch(.55 .12 70);
+  --violet:oklch(.62 .17 300);
+  --brand:#e52e30; --navy:#101a30;
+  /* type */
+  --ard:'Alexandria','IBM Plex Sans Arabic',sans-serif;
+  --ar:'IBM Plex Sans Arabic','Figtree',sans-serif;
+  --disp:'Bricolage Grotesque','Alexandria',system-ui,sans-serif;
+  --en:'Figtree','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  /* shape */
+  --r-chip:10px; --r-btn:14px; --r-card:20px; --r-panel:28px;
+  --stamp:0 4px 0 var(--edge); --stamp-lg:0 6px 0 var(--edge);
+  --float:0 30px 70px -28px rgba(23,21,28,.35);
+  /* motion */
+  --spring:cubic-bezier(.34,1.56,.64,1); --soft:cubic-bezier(.2,1,.3,1); --snap:cubic-bezier(.5,0,.75,0);
+  --topbar:72px;
+}
+body.night{
+  --paper:#0B1222; --paper2:#111A2E; --paper3:#18233B; --card:#152038;
+  --ink:#EEF2FB; --ink2:#B6C2DA; --mute:#7C89A4; --line:#24314D;
+  --edge:#03060D; --dots:rgba(160,190,255,.07);
+  --c-soft:oklch(.3 .06 var(--h)); --c-mid:oklch(.45 .1 var(--h));
+  --an-soft:oklch(.3 .07 25); --eq-soft:oklch(.3 .06 255); --ok-soft:oklch(.32 .06 150);
+  --bad-soft:oklch(.3 .07 25); --gold-soft:oklch(.34 .06 85);
+  --float:0 30px 70px -24px rgba(0,0,0,.7);
+}
+.t-an{--h:25}
+.t-eq{--h:255}
+.t-ok{--h:150}
+.t-gold{--h:85}
+.t-violet{--h:300}
