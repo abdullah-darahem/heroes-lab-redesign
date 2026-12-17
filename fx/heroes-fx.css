@@ -1,0 +1,52 @@
+/* Heroes Lab — shared motion & interaction layer (v2) */
+:root{
+  --hx-red:#ff4d63; --hx-red-deep:#c2273d; --hx-blue:#86bcff; --hx-blue-deep:#2c5fae;
+  --hx-green:#6ef0b0; --hx-ink:#070b16; --hx-panel:#0f1a2f; --hx-line:rgba(134,188,255,.16);
+  --hx-ease:cubic-bezier(.2,.9,.2,1); --hx-spring:cubic-bezier(.34,1.56,.64,1);
+}
+#bg-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(134,188,255,.10),transparent 62%);
+  transform:translate3d(var(--mx,50vw),var(--my,30vh),0);transition:transform .25s var(--hx-ease);mix-blend-mode:screen}
+#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* page transition curtain */
+.hx-curtain{position:fixed;inset:0;z-index:80;pointer-events:none;display:grid;place-items:center}
+.hx-curtain i{position:absolute;inset:0;background:var(--c,#c2273d);clip-path:circle(0 at var(--cx,50%) var(--cy,50%));
+  transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.hx-curtain i+i{background:var(--hx-ink);transition-delay:.12s}
+.hx-curtain.on i{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
+.hx-curtain img{position:relative;width:110px;opacity:0;transform:scale(.6) rotate(-8deg);transition:.5s var(--hx-spring) .35s}
+.hx-curtain.on img{opacity:1;transform:none}
+.hx-enter{position:fixed;inset:0;z-index:80;background:var(--hx-ink);pointer-events:none;
+  animation:hx-enter .7s cubic-bezier(.7,0,.2,1) .05s forwards}
+@keyframes hx-enter{to{clip-path:circle(0 at 50% 50%)}}
+.hx-enter{clip-path:circle(150% at 50% 50%)}
+
+/* reveal on scroll */
+.hx-reveal{opacity:0;transform:translateY(26px) scale(.985);filter:blur(6px);
+  transition:opacity .8s var(--hx-ease),transform .8s var(--hx-ease),filter .8s var(--hx-ease);transition-delay:var(--d,0s)}
+.hx-reveal.in{opacity:1;transform:none;filter:none}
+
+/* split headline */
+.hx-split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hx-split .w>span{display:inline-block;transform:translateY(110%) rotate(6deg);transition:transform .9s var(--hx-ease);transition-delay:calc(var(--i)*60ms + .15s)}
+.hx-split.in .w>span{transform:none}
+
+/* magnetic + tilt */
+.hx-magnetic{transition:transform .35s var(--hx-spring)}
+.hx-tilt{transform-style:preserve-3d;transition:transform .5s var(--hx-ease);will-change:transform}
+
+/* toast */
+.hx-toast{position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;
+  padding:12px 18px 12px 14px;border-radius:14px;background:rgba(14,24,44,.86);backdrop-filter:blur(14px);
+  border:1px solid rgba(110,240,176,.4);color:#eafff4;font-weight:700;display:flex;gap:10px;align-items:center;
+  box-shadow:0 20px 50px -20px rgba(110,240,176,.5);transition:.5s var(--hx-spring)}
+.hx-toast.on{opacity:1;transform:translate(-50%,0)}
+.hx-toast b{width:24px;height:24px;border-radius:50%;background:var(--hx-green);color:#052616;display:grid;place-items:center;font-size:14px}
+
+@media(prefers-reduced-motion:reduce){
+  .hx-reveal,.hx-split .w>span{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .cursor-glow,#bg-field{display:none}
+  .hx-enter{display:none}
+}
